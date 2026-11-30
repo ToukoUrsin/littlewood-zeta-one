@@ -1,0 +1,20 @@
+name = "LittlewoodZetaOne"
+defaultTargets = ["LittlewoodZetaOne", "PseudoPrime"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# Vendored subset of mizar/PseudoPrimeLean (Apache-2.0), see NOTICE
+[[lean_lib]]
+name = "PseudoPrime"
+
+[[lean_lib]]
+name = "LittlewoodZetaOne"

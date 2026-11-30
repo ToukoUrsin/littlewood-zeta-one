@@ -1,0 +1,80 @@
+littlewood-zeta-one — explicit Littlewood bounds for the Riemann zeta function on the line
+Re s = 1 under the Riemann hypothesis, in Lean 4
+Copyright 2026 Touko Ursin
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes, or is derived from, the works listed below. Each is licensed under the
+Apache License, Version 2.0.
+
+1. PseudoPrimeLean
+   https://github.com/mizar/PseudoPrimeLean, commit c6794791eec24f296a3cead936ecf190d997565a.
+   Copyright (c) 2026 Mizar.
+
+   - PseudoPrime/ is a subset of PseudoPrimeLean: 444 Lean files, at their upstream paths, each
+     with its upstream copyright header (the files that
+     PseudoPrime/LLS/PaperStatements/PaperProofs.lean imports, directly or indirectly, and that
+     file). 436 of them are unchanged. 8 were changed on 2026-11-29 for the back-port from
+     Lean 4.37.0-rc1 / Mathlib v4.37.0-rc1 to Lean 4.36.0 / Mathlib
+     fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (10 lines inside proofs in total, no statement
+     changed) and carry a notice saying so and naming the change, directly below the upstream
+     copyright header:
+       PseudoPrime/Analysis/CircleApproximation.lean
+       PseudoPrime/Analysis/NumericalLogBounds.lean
+       PseudoPrime/AnalyticNumberTheory/Arithmetic/MangoldtLogSquareSeries.lean
+       PseudoPrime/AnalyticNumberTheory/General/CanonicalDecomposition.lean
+       PseudoPrime/AnalyticNumberTheory/RiemannZeta/LogDerivBound.lean
+       PseudoPrime/LLS/Lemma21.lean
+       PseudoPrime/LLS/Numerics.lean
+       PseudoPrime/LLS/PaperStatements/GammaKernelMass.lean
+     The "file LICENSE" that the upstream headers refer to is the text of the Apache License,
+     Version 2.0; it is the LICENSE file of this repository. PseudoPrimeLean has no NOTICE file
+     at that commit.
+   - PseudoPrime.lean (the library root) is not upstream's root file: it imports the entry point
+     of the vendored subset. The [leanOptions] block of lakefile.toml is taken from upstream's
+     lakefile.toml.
+   - The following files under LittlewoodZetaOne/Parts/ contain passages copied or adapted from
+     PseudoPrimeLean, restated for the Riemann zeta function at 1 + it. Each says so in its
+     header, names the upstream source files and describes the change (made on 2026-11-30):
+       CoreLogA.lean, CoreLogA/Shifted.lean, CoreRecB.lean, CoreRecB/GeneralData.lean,
+       CoreRecB/Mellin.lean, CoreRecB/ZeroMass.lean, GammaB.lean, LogShape.lean, Numerics.lean,
+       TwistSums.lean
+
+2. grh-lean
+   https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+   Copyright 2026 Anthropic, PBC.
+
+   LittlewoodZetaOne/Upstream.lean reproduces the name and type of the theorem riemannHypothesis
+   (grh/src/Main.lean and grh-compact/src/Main.lean in grh-lean). Change, made on 2026-11-30: the
+   theorem is declared as an axiom. No proof from that repository is included.
+
+   The NOTICE file of grh-lean (grh/NOTICE) reads:
+
+    GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (readable edition)
+    Copyright 2026 Anthropic, PBC
+
+    This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+    This product is a rewriting of Levent Alpöge's Lean proof (see README.md). src/Statements.lean and the names and
+    types of the five theorems in src/Main.lean are taken from that proof unchanged; lakefile.toml is adapted from it.
+
+    This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+    (https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+    dependencies. The build tool fetches Mathlib and its dependencies from their public repositories at the revisions
+    pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible
+    under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021
+    mhuisi).
+
+    Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
+    (copyright the Mathlib authors, Apache License, Version 2.0).
+    See ATTRIBUTION.md.
+
+   (grh-compact/NOTICE has the same text with "compact edition" in the first line and one more
+   paragraph about a file inside the upstream proof. The file ATTRIBUTION.md it refers to lists
+   declarations inside the upstream proofs. None of them is included in this product.)
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and
+Mathlib (https://github.com/leanprover-community/mathlib4) with its dependency set, fetched by the
+build tool at the revisions pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4,
+import-graph, LeanSearchClient and plausible under the Apache License, Version 2.0, and Cli
+(leanprover/lean4-cli) under the MIT License. No MIT-licensed code is included in this repository.
